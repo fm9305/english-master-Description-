@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Master | تعلم المفردات</title>
+<style>
+:root{--green:#24765c;--bg:#f3f7f5;--ink:#19352d;--muted:#687b73;--line:#dce8e1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+main{max-width:760px;margin:auto;padding:18px}.hero{background:linear-gradient(125deg,#123d35,#2c8968);color:white;padding:25px;border-radius:20px}
+.hero h1{margin:8px 0}.hero p{margin:0;color:#e1f1e9}.panel{background:white;border:1px solid var(--line);padding:18px;border-radius:16px;margin:14px 0}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:12px}.primary{background:var(--green);color:white;width:100%;font-weight:bold;margin-top:10px}.secondary,.nav button{background:#edf4f0;color:var(--ink);border:1px solid var(--line)}
+input{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;margin:10px 0}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.nav button.active{background:var(--green);color:white}
+.muted{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{text-align:center;background:#edf4f0;padding:13px;border-radius:12px}.stat b{display:block;font-size:24px;color:var(--green)}
+.word{font-size:30px;text-align:center;font-weight:bold;direction:ltr;margin:24px}.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.option{background:#edf4f0;border:1px solid var(--line);min-height:52px;color:var(--ink)}.option:disabled{opacity:1}.correct{background:#d8f2e2!important;border-color:#26945d!important}.wrong{background:#ffe3e3!important;border-color:#d55!important}
+.feedback{background:#f0f6f2;padding:14px;border-radius:12px;line-height:1.9;margin-top:14px}.progress{height:8px;background:#e5eee8;border-radius:8px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:#29936d}.sentence{direction:ltr;text-align:center;font-size:21px;line-height:1.9;margin:20px 0}.mistake{padding:12px 0;border-bottom:1px solid var(--line)}.tag{font-size:11px;background:#edf4f0;padding:4px 8px;border-radius:8px}.hide{display:none!important}
+.racebox{background:linear-gradient(135deg,#101c2c,#172f49);color:#fff;border-radius:16px;padding:14px;margin:14px 0;overflow:hidden}
+.racehead{display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:14px}
+.track{height:76px;position:relative;margin-top:12px;border-radius:12px;background:repeating-linear-gradient(90deg,#283c4f 0 38px,#314b60 38px 76px);border:2px solid #59738a;overflow:hidden}
+.track:after{content:"";position:absolute;left:0;right:0;top:36px;border-top:3px dashed #d7e4ef;opacity:.8}
+.car{position:absolute;z-index:2;top:12px;left:2%;font-size:34px;transition:left .55s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 4px 4px #0008)}
+.finishline{position:absolute;right:8px;top:0;height:100%;width:10px;background:repeating-linear-gradient(0deg,#fff 0 8px,#111 8px 16px);opacity:.9}
+.race-meta{display:flex;justify-content:space-between;margin-top:8px;color:#c9d8e5;font-size:12px}
+.boost{color:#9ef0bd}
+.option{transition:transform .15s,box-shadow .15s}
+.option:active{transform:scale(.98)}
+.hero{position:relative;overflow:hidden}
+.hero:after{content:"🏁";position:absolute;left:18px;top:16px;font-size:32px;opacity:.75}
+
+</style></head>
+<body><main>
+<header class="hero"><small>YOUR ENGLISH JOURNEY</small><h1>English Master 📚</h1><p>تعلّم الكلمات، اختبر نفسك، وتابع تطورك.</p></header>
+<section id="login" class="panel"><h2>مرحباً بك 👋</h2><p class="muted">أدخل اسم المستخدم لبدء رحلتك.</p><input id="username" maxlength="30" placeholder="اسم المستخدم"><button class="primary" id="loginBtn">دخول إلى المنصة ←</button><p class="muted">تُحفظ بياناتك على هذا الجهاز والمتصفح.</p></section>
+<div id="app" class="hide"><section class="panel"><span class="muted">أهلاً بك</span><b id="welcome"></b></section>
+<nav class="nav"><button class="active" data-page="home">الرئيسية 🏠</button><button data-page="mistakes">محفظة الأخطاء 📒</button><button data-page="words">المفردات 📖</button></nav>
+<section id="home"><div class="stats"><div class="stat"><b id="total">0</b><small>إجابات صحيحة</small></div><div class="stat"><b id="wrongCount">0</b><small>كلمات أخطأت بها</small></div><div class="stat"><b id="done">0</b><small>اختبارات مكتملة</small></div></div>
+<div class="panel"><h3>🏎️ سباق الكلمات</h3><p class="muted">كل إجابة صحيحة تقرّب سيارتك من خط النهاية. تجاوز العقبات واجمع النقاط!</p><button class="primary" id="start1">ابدأ السباق الآن 🏁</button></div>
+<div class="panel"><h3>🚦 تحدّي الجمل</h3><p class="muted">أكمل الجملة بشكل صحيح، وتقدّم في مضمار السباق.</p><button class="primary" id="start2">ابدأ تحدّي الجمل 🚦</button></div></section>
+<section id="quiz" class="panel hide"><b id="quizTitle"></b><span id="counter" class="muted" style="float:left"></span><div class="racebox"><div class="racehead"><span>🏎️ سباق المفردات</span><span id="raceStatus">استعد للانطلاق!</span></div><div class="track"><div id="raceCar" class="car">🏎️</div><div class="finishline"></div></div><div class="race-meta"><span>🚦 البداية</span><span id="raceStep">0 / 10</span><span>🏁 النهاية</span></div></div><div class="progress"><span id="bar"></span></div><div id="question"></div><div id="choices" class="options"></div><div id="feedback" class="feedback hide"></div><button id="next" class="primary hide">السؤال التالي ←</button><button id="exit" class="secondary" style="width:100%;margin-top:8px">إنهاء الاختبار</button></section>
+<section id="result" class="panel hide"><h2>انتهى الاختبار 🎉</h2><div class="stats"><div class="stat"><b id="score">0</b><small>صحيح</small></div><div class="stat"><b id="errors">0</b><small>خطأ</small></div><div class="stat"><b id="percent">0%</b><small>النتيجة</small></div></div><p id="resultMessage"></p><button id="nextStage" class="primary">الانتقال لاختبار الجمل</button><button id="backHome" class="secondary" style="width:100%;margin-top:8px">الرئيسية</button></section>
+<section id="mistakes" class="panel hide"><h2>📒 محفظة أخطائي</h2><p class="muted">الكلمات والجمل التي أخطأت فيها.</p><div id="mistakeList"></div><button id="review" class="primary">اختبرني في أخطائي</button><button id="clearMistakes" class="secondary" style="width:100%;margin-top:8px">مسح المحفظة</button></section>
+<section id="words" class="panel hide"><h2>📖 قاموس الوحدات</h2><input id="searchWord" placeholder="ابحث عن كلمة أو معناها"><div id="wordList"></div></section></div>
+</main>
+<script>
+const V=[
+["Unit 1","aggression","عدوان"],["Unit 1","aviation","الطيران"],["Unit 1","contentment","الرضا"],["Unit 1","deficiencies","أوجه القصور"],["Unit 1","elements","عناصر"],["Unit 1","fiber","ألياف"],["Unit 1","glider","طائرة شراعية"],["Unit 1","leftovers","بقايا الطعام"],["Unit 1","operation","عملية"],["Unit 1","pediatric","طب الأطفال"],["Unit 1","surgeon","جرّاح"],["Unit 1","pioneer","رائد"],["Unit 1","predators","حيوانات مفترسة"],["Unit 1","propeller","مروحة دافعة"],["Unit 1","radioactivity","النشاط الإشعاعي"],["Unit 1","struggle","كفاح"],["Unit 1","symbiosis","تكافل"],["Unit 1","tentacles","لوامس"],["Unit 1","chuckle","يضحك بخفة"],["Unit 1","compensate","يعوّض"],["Unit 1","honor","يكرّم"],["Unit 1","reject","يرفض"],["Unit 1","swoop","ينقضّ"],["Unit 1","acute","حاد"],["Unit 1","devoted","مخلص"],["Unit 1","experimental","تجريبي"],["Unit 1","extensive","واسع النطاق"],["Unit 1","fearsome","مخيف"],["Unit 1","frustrated","محبط"],["Unit 1","invaluable","لا يقدّر بثمن"],["Unit 1","legendary","أسطوري"],["Unit 1","relatable","يسهل التواصل معه"],["Unit 1","symbolic","رمزي"],
+["Unit 2","asset","ميزة / أصل"],["Unit 2","charity","جمعية خيرية"],["Unit 2","dispute","نزاع"],["Unit 2","endowment","وقف / هبة"],["Unit 2","founder","مؤسس"],["Unit 2","foresight","بعد النظر"],["Unit 2","hurdle","عقبة"],["Unit 2","inventory","مخزون"],["Unit 2","obscurity","غموض"],["Unit 2","phenomenon","ظاهرة"],["Unit 2","philanthropist","محسن"],["Unit 2","poverty","فقر"],["Unit 2","reputation","سمعة"],["Unit 2","wealth","ثروة"],["Unit 2","assemble","يجمع"],["Unit 2","compile","يجمع / يؤلف"],["Unit 2","comply with","يمتثل لـ"],["Unit 2","dismantle","يفكك"],["Unit 2","excel","يتفوق"],["Unit 2","implement","ينفذ"],["Unit 2","prosper","يزدهر"],["Unit 2","resign","يستقيل"],["Unit 2","formal","رسمي"],["Unit 2","impoverished","فقير"],["Unit 2","influential","مؤثر"],["Unit 2","materialistic","مادي"],["Unit 2","overwhelming","هائل"],["Unit 2","prominent","بارز"],["Unit 2","reasonable","معقول"],["Unit 2","renowned","مشهور"],["Unit 2","rural","ريفي"],["Unit 2","enormously","بشكل هائل"],
+["Unit 3","acoustics","علم الصوتيات"],["Unit 3","biodiversity","التنوع الحيوي"],["Unit 3","biosphere","الغلاف الحيوي"],["Unit 3","chain","سلسلة"],["Unit 3","circuits","دوائر"],["Unit 3","demolition","هدم"],["Unit 3","expectancy","توقع"],["Unit 3","gravity","الجاذبية"],["Unit 3","industry","الصناعة"],["Unit 3","orbit","مدار"],["Unit 3","rank","مرتبة"],["Unit 3","sanitation","الصرف الصحي"],["Unit 3","adopt","يتبنى"],["Unit 3","compete","يتنافس"],["Unit 3","determine","يحدد"],["Unit 3","estimate","يقدّر"],["Unit 3","gaze","يحدق"],["Unit 3","generate","يولّد"],["Unit 3","invest","يستثمر"],["Unit 3","preserve","يحافظ على"],["Unit 3","simulate","يحاكي"],["Unit 3","span","يمتد"],["Unit 3","substitute","يستبدل"],["Unit 3","transport","ينقل"],["Unit 3","commonplace","شائع"],["Unit 3","condensed","مكثف"],["Unit 3","cushioned","مبطن"],["Unit 3","lucrative","مربح"],["Unit 3","obsolete","قديم / متقادم"],["Unit 3","reusable","قابل لإعادة الاستخدام"],["Unit 3","rigorous","صارم"],["Unit 3","steep","شديد الانحدار"],["Unit 3","amazingly","بشكل مدهش"],["Unit 3","extensively","على نطاق واسع"],["Unit 3","incredibly","بشكل لا يصدق"],["Unit 3","mainly","بشكل رئيسي"],
+["Expansion","capabilities","قدرات"],["Expansion","diameter","قطر"],["Expansion","galaxy","مجرة"],["Expansion","life form","شكل من أشكال الحياة"],["Expansion","limitations","قيود"],["Expansion","radio","راديو"],["Expansion","telescope","تلسكوب"],["Expansion","radio waves","موجات راديوية"],["Expansion","shortcomings","عيوب / أوجه قصور"],["Expansion","confirm","يؤكد"],["Expansion","detect","يكتشف"],["Expansion","monitor","يراقب"],["Expansion","discouraged","محبط"],["Expansion","entire","كامل"],["Expansion","extraterrestrial","خارج الأرض"],["Expansion","optimistic","متفائل"],["Expansion","vast","شاسع"],["Expansion","unintentionally","دون قصد"]];
+const S=[
+["The doctor will ____ the patient tomorrow.","examine","سيفحص الطبيب المريض غداً.","يفحص","examine فعل يناسب سياق الطبيب والمريض، ومعناه يفحص."],
+["The company wants to ____ its business.","expand","تريد الشركة توسيع أعمالها.","يوسّع","expand تعني يوسّع، وهي الفعل المناسب للأعمال."],
+["We must ____ the environment.","preserve","يجب علينا المحافظة على البيئة.","يحافظ على","preserve تعني يحافظ على."],
+["Gravity keeps the planets in ____ around the sun.","orbit","تحافظ الجاذبية على الكواكب في مدار حول الشمس.","مدار","orbit اسم يعني مدار."],
+["The scientist will ____ the results.","estimate","سيقدّر العالم النتائج.","يقدّر","estimate تعني يقدّر."],
+["The new technology is very ____ .","invaluable","التقنية الجديدة لا تقدر بثمن.","لا يقدّر بثمن","invaluable صفة تصف شيئاً ذا قيمة كبيرة."],
+["She has a good ____ in the community.","reputation","لديها سمعة جيدة في المجتمع.","سمعة","reputation تعني السمعة."],
+["The airplane uses a ____ to move.","propeller","تستخدم الطائرة مروحة دافعة للتحرك.","مروحة دافعة","propeller هي المروحة الدافعة."],
+["They decided to ____ the old building.","dismantle","قرروا تفكيك المبنى القديم.","يفكك","dismantle تعني يفكك."],
+["The population lives in a ____ area.","rural","يعيش السكان في منطقة ريفية.","ريفي","rural صفة تعني ريفي."],
+["We need to ____ the information.","compile","نحتاج إلى جمع المعلومات وتأليفها.","يجمع / يؤلف","compile تعني يجمع أو يؤلف."],
+["The company will ____ a new plan.","implement","ستنّفذ الشركة خطة جديدة.","ينفذ","implement تعني ينفذ."],
+["The mountain road is very ____ .","steep","طريق الجبل شديد الانحدار.","شديد الانحدار","steep تصف الانحدار الشديد."],
+["Scientists study ____ in nature.","biodiversity","يدرس العلماء التنوع الحيوي في الطبيعة.","التنوع الحيوي","biodiversity تعني التنوع الحيوي."],
+["He wants to ____ in his career.","excel","يريد أن يتفوق في مسيرته المهنية.","يتفوق","excel تعني يتفوق."],
+["The charity helps people in ____ .","poverty","تساعد الجمعية الخيرية الأشخاص الذين يعانون من الفقر.","فقر","poverty تعني الفقر."]
+];
+let user="",db={},mode="",items=[],i=0,score=0,errors=0,answered=false;
+const $=id=>document.getElementById(id),mix=a=>[...a].sort(()=>Math.random()-.5);
+function save(){localStorage.setItem("em_"+user,JSON.stringify(db))}
+function stats(){$("total").textContent=db.total||0;$("wrongCount").textContent=Object.keys(db.mistakes||{}).length;$("done").textContent=db.done||0}
+function page(p){["home","quiz","result","mistakes","words"].forEach(x=>$(x).classList.toggle("hide",x!==p));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));if(p==="mistakes")renderMistakes();if(p==="words")renderWords()}
+function start(m,a){mode=m;items=mix(a).slice(0,10);i=score=errors=0;page("quiz");show()}
+function remember(id,word,meaning,why){let x=db.mistakes[id]||{word,meaning,count:0,why};x.count++;x.why=why;db.mistakes[id]=x;save()}
+function show(){answered=false;$("feedback").classList.add("hide");$("raceStep").textContent=i+" / "+items.length;$("raceCar").style.left=(2+Math.max(0,i-1)*88/Math.max(1,items.length-1))+"%";$("raceStatus").textContent="السؤال "+(i+1)+" — واصل السباق!";$("next").classList.add("hide");$("counter").textContent=(i+1)+" / "+items.length;$("bar").style.width=(i/items.length*100)+"%";let x=items[i],correct,opts;
+if(mode==="sentences"){correct=x[1];$("question").innerHTML='<div class="sentence">'+x[0].replace("____","<b style='color:#24765c'>_______</b>")+'</div><p class="muted" style="text-align:center">اختر الكلمة المناسبة</p>';opts=mix([correct,...mix(S.filter(y=>y[1]!==correct)).slice(0,3).map(y=>y[1])]);}
+else{correct=x[2];$("question").innerHTML='<div class="word">'+x[1]+'</div><p class="muted" style="text-align:center">اختر المعنى العربي الصحيح</p>';opts=mix([correct,...mix(V.filter(y=>y[2]!==correct)).slice(0,3).map(y=>y[2])]);}
+$("quizTitle").textContent=mode==="sentences"?"اختبار الجمل":mode==="review"?"مراجعة الأخطاء":"اختبار المفردات";$("choices").innerHTML="";opts.forEach(o=>{let b=document.createElement("button");b.className="option";b.textContent=o;b.onclick=()=>answer(b,o,correct,x);$("choices").append(b)})}
+function answer(btn,choice,correct,x){if(answered)return;answered=true;let ok=choice===correct;if(ok){score++;db.total=(db.total||0)+1;$("raceStatus").innerHTML="<span class=\"boost\">🚀 إجابة صحيحة! تقدّمت للأمام</span>"}else{errors++;$("raceStatus").textContent="💥 اصطدمت بعقبة! تعلّم من الخطأ وتابع";remember(mode==="sentences"?"s_"+x[0]:"w_"+x[1],x[1],mode==="sentences"?x[2]:x[2],mode==="sentences"?x[4]:"المعنى الصحيح: "+x[2]);btn.classList.add("wrong")}
+[...$("choices").children].forEach(b=>{b.disabled=true;if(b.textContent===correct)b.classList.add("correct")});
+if(mode==="sentences")$("feedback").innerHTML=(ok?"<b>إجابة صحيحة ✓</b>":"<b>إجابة غير صحيحة.</b>")+"<br><b>الجملة:</b> <span dir='ltr'>"+x[0].replace("____","<b>"+correct+"</b>")+"</span><br><b>الترجمة:</b> "+x[2]+"<br><b>معنى الكلمة:</b> "+x[3]+"<br><b>لماذا؟</b> "+x[4];
+else $("feedback").innerHTML=ok?"ممتاز! إجابة صحيحة ✓":"<b>الإجابة الصحيحة:</b> "+correct+"<br><b>المعنى:</b> "+x[2];
+$("feedback").classList.remove("hide");$("next").textContent=i===items.length-1?"عرض النتيجة":"السؤال التالي ←";$("next").classList.remove("hide");save();stats()}
+function finish(){ $("raceCar").style.left="88%"; $("raceStep").textContent=items.length+" / "+items.length; $("raceStatus").textContent="🏁 وصلت إلى خط النهاية!"; db.done=(db.done||0)+1;save();$("score").textContent=score;$("errors").textContent=errors;$("percent").textContent=Math.round(score/items.length*100)+"%";$("resultMessage").textContent=errors?"تم حفظ أخطائك في محفظتك. راجعها لتتقنها.":"ممتاز! أنهيت الاختبار دون أخطاء."; $("nextStage").classList.toggle("hide",mode!=="words");page("result");stats()}
+function renderMistakes(){let a=Object.values(db.mistakes||{});$("mistakeList").innerHTML=a.length?a.map(x=>`<div class="mistake"><b dir="ltr">${x.word}</b> <span class="tag">${x.count} أخطاء</span><div class="muted">${x.meaning}</div><div class="muted">${x.why||""}</div></div>`).join(""):"<p class='muted'>محفظتك فارغة حالياً.</p>"}
+function renderWords(){let q=$("searchWord").value.toLowerCase();$("wordList").innerHTML=V.filter(x=>(x[1]+" "+x[2]+" "+x[0]).toLowerCase().includes(q)).map(x=>`<div class="mistake"><b dir="ltr">${x[1]}</b> <span class="tag">${x[0]}</span><div class="muted">${x[2]}</div></div>`).join("")}
+$("loginBtn").onclick=()=>{user=$("username").value.trim();if(!user)return alert("اكتب اسم المستخدم أولاً");try{db=JSON.parse(localStorage.getItem("em_"+user))||{mistakes:{},total:0,done:0}}catch(e){db={mistakes:{},total:0,done:0}}$("login").classList.add("hide");$("app").classList.remove("hide");$("welcome").textContent=user;stats();page("home")};
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>page(b.dataset.page));
+$("start1").onclick=()=>start("words",V);$("start2").onclick=()=>start("sentences",S);
+$("next").onclick=()=>{if(i<items.length-1){i++;show()}else finish()};
+$("exit").onclick=()=>page("home");$("nextStage").onclick=()=>start("sentences",S);$("backHome").onclick=()=>page("home");
+$("review").onclick=()=>{let a=Object.values(db.mistakes||{}).map(x=>["Review",x.word,x.meaning]);if(!a.length)return alert("لا توجد أخطاء للمراجعة.");start("review",a)};
+$("clearMistakes").onclick=()=>{if(confirm("مسح جميع الأخطاء؟")){db.mistakes={};save();renderMistakes();stats()}};
+$("searchWord").oninput=renderWords;
+</script></body></html>
